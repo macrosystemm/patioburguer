@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="description" content="Mantenimiento Navideño">
+  <title>Mantenimiento Navideño</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+
+  <!-- ==================================================================
+       LANZADOR DE LA APP (Google Apps Script)
+       Muestra la app a pantalla completa, sin el aviso
+       "Esta aplicación la ha creado un usuario de Google Apps Script".
+       Solo cambia APP_URL (debe terminar en /exec) y NOMBRE.
+       ================================================================== -->
+  <script>
+    const APP_URL = 'https://script.google.com/macros/s/AKfycbwStrcjCGAhj4J91XcvL-FHmShoCr1rTCX9qvophkTJrGNjiw6wUxxmaSaDn9Wbyu4a/exec';
+    const NOMBRE  = 'Mantenimiento Navideño';
+  </script>
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    .aviso {
+      position: fixed; inset: 0; display: grid; place-items: center; padding: 24px;
+      color: #fff; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center;
+    }
+    .aviso b { color: #facc15; }
+    .cargando {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      color: #9ca3af; font: 15px system-ui, sans-serif; z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="cargando">Cargando…</div>
+
+  <noscript>
+    <div class="aviso"><div>Esta aplicación necesita JavaScript activado.</div></div>
+  </noscript>
+
+  <script>
+    document.title = NOMBRE;
+
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL)) {
+      document.body.innerHTML =
+        '<div class="aviso"><div>Falta configurar el lanzador.<br>' +
+        'Abre <b>index.html</b> y pega en <b>APP_URL</b> la URL de tu app que termina en <b>/exec</b>.</div></div>';
+    } else {
+      const f = document.createElement('iframe');
+      // Reenvía los parámetros de la URL (ej. ?menu=1)
+      f.src   = APP_URL + location.search;
+      f.allow = 'autoplay; clipboard-read; clipboard-write; fullscreen; camera; geolocation';
+      f.title = NOMBRE;
+      f.setAttribute('allowfullscreen', '');
+      document.body.appendChild(f);
+    }
+  </script>
+</body>
+</html>
